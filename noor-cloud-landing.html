@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Noor Cloud brings your AI models, workflows, and team into one calm, secure workspace." />
+  <title>Noor Cloud | AI work, without the busywork</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: oklch(97% 0.012 95);
+      --bg-deep: oklch(93% 0.022 95);
+      --surface: oklch(99% 0.008 95);
+      --surface-raised: oklch(100% 0.004 95);
+      --ink: oklch(20% 0.025 75);
+      --muted: oklch(48% 0.022 75);
+      --faint: oklch(68% 0.018 75);
+      --line: oklch(86% 0.022 92);
+      --primary: oklch(59% 0.17 35);
+      --primary-dark: oklch(48% 0.15 35);
+      --primary-soft: oklch(91% 0.055 38);
+      --violet: oklch(59% 0.13 305);
+      --mint: oklch(75% 0.12 165);
+      --success: oklch(62% 0.13 155);
+      --shadow-sm: 0 6px 20px oklch(25% 0.03 70 / .06);
+      --shadow-lg: 0 30px 90px oklch(25% 0.04 70 / .13);
+      --glass: oklch(99% 0.008 95 / .74);
+      --header: oklch(97% 0.012 95 / .8);
+      --ease: cubic-bezier(.16,1,.3,1);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 32px;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: oklch(14% 0.018 70);
+      --bg-deep: oklch(11% 0.015 70);
+      --surface: oklch(18% 0.02 70);
+      --surface-raised: oklch(22% 0.023 70);
+      --ink: oklch(94% 0.012 88);
+      --muted: oklch(72% 0.018 82);
+      --faint: oklch(55% 0.02 75);
+      --line: oklch(29% 0.025 70);
+      --primary: oklch(70% 0.15 35);
+      --primary-dark: oklch(78% 0.12 35);
+      --primary-soft: oklch(25% 0.06 35);
+      --violet: oklch(70% 0.12 305);
+      --mint: oklch(75% 0.1 165);
+      --glass: oklch(20% 0.02 70 / .76);
+      --header: oklch(14% 0.018 70 / .8);
+      --shadow-sm: none;
+      --shadow-lg: none;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Manrope", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      font-optical-sizing: auto;
+      transition: background-color 250ms var(--ease), color 250ms var(--ease);
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { margin: 0; line-height: 1.05; text-wrap: balance; letter-spacing: -.04em; }
+    p { margin: 0; text-wrap: pretty; }
+    .shell { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow { font-size: .75rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; color: var(--primary); }
+    .section-title { font-size: clamp(2.2rem, 5vw, 4.5rem); max-width: 12ch; }
+    .section-copy { color: var(--muted); max-width: 62ch; font-size: 1.05rem; }
+
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 30;
+      background: var(--header); backdrop-filter: blur(18px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 200ms var(--ease), background-color 250ms var(--ease);
+    }
+    .site-header.scrolled { border-color: var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 11px; background: var(--ink); color: var(--bg); transform: rotate(-4deg); }
+    .brand-mark svg { width: 18px; height: 18px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: .875rem; font-weight: 700; color: var(--muted); }
+    .nav-links a { transition: color 150ms var(--ease); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn, .menu-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; transition: transform 150ms var(--ease), background-color 150ms var(--ease); }
+    .icon-btn:hover, .menu-btn:hover { transform: translateY(-2px); background: var(--surface-raised); }
+    .icon-btn svg, .menu-btn svg { width: 18px; height: 18px; }
+    .menu-btn { display: none; }
+    .btn { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 999px; padding: 0 20px; font-weight: 800; font-size: .875rem; cursor: pointer; transition: transform 150ms var(--ease), box-shadow 150ms var(--ease), background-color 150ms var(--ease); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(.98); }
+    .btn-primary { background: var(--ink); color: var(--bg); box-shadow: var(--shadow-sm); }
+    .btn-primary:hover { box-shadow: var(--shadow-lg); }
+    .btn-secondary { background: var(--surface); border-color: var(--line); color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+    .hero { min-height: 970px; padding: 170px 0 96px; position: relative; isolation: isolate; background: radial-gradient(circle at 78% 17%, var(--primary-soft), transparent 28%), radial-gradient(circle at 18% 40%, oklch(84% .07 165 / .35), transparent 25%); }
+    .hero::before { content: ""; position: absolute; inset: 76px 0 auto; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); opacity: .7; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--glass); backdrop-filter: blur(14px); color: var(--muted); font-size: .8rem; font-weight: 700; opacity: 0; animation: rise 700ms var(--ease) forwards 80ms; }
+    .hero-badge strong { padding: 4px 8px; border-radius: 999px; background: var(--primary); color: oklch(98% .01 35); font-size: .68rem; letter-spacing: .06em; }
+    .hero h1 { margin-top: 28px; font-size: clamp(3.8rem, 7.8vw, 7.2rem); max-width: 8ch; opacity: 0; animation: rise 800ms var(--ease) forwards 140ms; }
+    .hero h1 em { display: block; font-family: "Newsreader", Georgia, serif; font-weight: 500; color: var(--primary); letter-spacing: -.05em; }
+    .hero-lead { margin-top: 28px; max-width: 58ch; font-size: 1.12rem; color: var(--muted); opacity: 0; animation: rise 800ms var(--ease) forwards 220ms; }
+    .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; opacity: 0; animation: rise 800ms var(--ease) forwards 300ms; }
+    .hero-note { margin-top: 18px; color: var(--faint); font-size: .8rem; opacity: 0; animation: rise 800ms var(--ease) forwards 380ms; }
+
+    .orbit-wrap { position: relative; min-height: 560px; display: grid; place-items: center; opacity: 0; animation: fade 900ms var(--ease) forwards 250ms; }
+    .orbit { position: absolute; width: 520px; height: 520px; border: 1px solid var(--line); border-radius: 50%; animation: rotate 32s linear infinite; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 8px var(--primary-soft); }
+    .orbit::before { left: 34px; top: 92px; }
+    .orbit::after { right: 55px; bottom: 72px; background: var(--mint); box-shadow: 0 0 0 8px oklch(80% .06 165 / .25); }
+    .hero-panel { width: min(440px, 100%); padding: 20px; border: 1px solid oklch(100% 0 0 / .25); border-radius: var(--radius-lg); background: var(--glass); backdrop-filter: blur(24px); box-shadow: var(--shadow-lg); transform: rotate(2deg); transition: transform 500ms var(--ease); }
+    .hero-panel:hover { transform: rotate(0deg) translateY(-8px); }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 18px; }
+    .panel-title { display: flex; align-items: center; gap: 10px; font-size: .86rem; font-weight: 800; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 6px oklch(62% .13 155 / .12); }
+    .panel-meta { color: var(--faint); font-size: .72rem; font-variant-numeric: tabular-nums; }
+    .prompt-box { padding: 18px; border-radius: 18px; background: var(--surface-raised); border: 1px solid var(--line); }
+    .prompt-label { font-size: .68rem; color: var(--faint); font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .prompt-text { margin-top: 10px; font-size: .92rem; font-weight: 600; }
+    .prompt-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .tag { padding: 6px 9px; background: var(--primary-soft); color: var(--primary-dark); border-radius: 999px; font-size: .68rem; font-weight: 800; }
+    .generation { margin-top: 12px; padding: 18px; border-radius: 18px; background: var(--ink); color: var(--bg); overflow: hidden; }
+    .gen-head { display: flex; justify-content: space-between; gap: 16px; font-size: .7rem; opacity: .7; }
+    .bars { height: 90px; display: flex; align-items: end; gap: 8px; margin-top: 20px; }
+    .bar { flex: 1; border-radius: 8px 8px 3px 3px; background: var(--primary); transform-origin: bottom; animation: pulsebar 2.8s var(--ease) infinite alternate; animation-delay: calc(var(--i) * 110ms); }
+    .bar:nth-child(2n) { background: var(--mint); }
+    .bar:nth-child(3n) { background: var(--violet); }
+    .panel-float { position: absolute; padding: 13px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--glass); backdrop-filter: blur(16px); box-shadow: var(--shadow-sm); font-size: .76rem; font-weight: 800; animation: float 5s var(--ease) infinite alternate; }
+    .float-a { right: -12px; top: 82px; }
+    .float-b { left: -22px; bottom: 82px; animation-delay: -2s; }
+
+    .logo-strip { position: relative; z-index: 3; margin-top: -92px; }
+    .logo-inner { padding: 24px 30px; display: flex; align-items: center; gap: 40px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow-sm); }
+    .logo-caption { flex: 0 0 auto; color: var(--faint); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
+    .logos { flex: 1; display: flex; justify-content: space-around; gap: 28px; flex-wrap: wrap; color: var(--muted); font-weight: 800; letter-spacing: -.03em; }
+
+    section { scroll-margin-top: 88px; }
+    .product { padding: 144px 0 120px; }
+    .product-head { display: flex; justify-content: space-between; align-items: end; gap: 48px; }
+    .product-head .section-copy { max-width: 42ch; }
+    .dashboard { margin-top: 64px; display: grid; grid-template-columns: 210px 1fr; min-height: 620px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-lg); }
+    .dash-side { padding: 26px 18px; background: var(--ink); color: var(--bg); }
+    .dash-brand { display: flex; align-items: center; gap: 9px; font-size: .84rem; font-weight: 800; }
+    .dash-brand .brand-mark { width: 28px; height: 28px; background: var(--bg); color: var(--ink); }
+    .dash-nav { display: grid; gap: 8px; margin-top: 40px; }
+    .dash-nav button { width: 100%; display: flex; align-items: center; gap: 11px; padding: 11px 12px; border: 0; border-radius: 10px; background: transparent; color: inherit; opacity: .62; cursor: pointer; text-align: left; font-size: .75rem; font-weight: 700; }
+    .dash-nav button.active { background: oklch(100% 0 0 / .11); opacity: 1; }
+    .dash-nav svg { width: 16px; height: 16px; }
+    .dash-usage { margin-top: 128px; }
+    .usage-head { display: flex; justify-content: space-between; font-size: .65rem; opacity: .7; }
+    .usage-track { margin-top: 8px; height: 6px; border-radius: 999px; overflow: hidden; background: oklch(100% 0 0 / .14); }
+    .usage-track span { display: block; width: 64%; height: 100%; border-radius: inherit; background: var(--primary); }
+    .dash-main { padding: 32px; min-width: 0; }
+    .dash-header { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .dash-header h3 { font-size: 1.5rem; letter-spacing: -.03em; }
+    .dash-header p { margin-top: 7px; color: var(--muted); font-size: .78rem; }
+    .avatar-stack { display: flex; }
+    .avatar { width: 32px; height: 32px; display: grid; place-items: center; margin-left: -7px; border: 2px solid var(--surface); border-radius: 50%; color: oklch(98% .01 90); font-size: .62rem; font-weight: 800; background: var(--violet); }
+    .avatar:nth-child(2) { background: var(--primary); }
+    .avatar:nth-child(3) { background: var(--success); }
+    .metric-row { display: grid; grid-template-columns: 1.3fr .85fr .85fr; gap: 14px; margin-top: 30px; }
+    .metric { padding: 20px; border-top: 1px solid var(--line); }
+    .metric:first-child { padding-left: 0; }
+    .metric-label { color: var(--muted); font-size: .72rem; font-weight: 700; }
+    .metric-value { margin-top: 8px; font-size: 1.75rem; font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+    .metric-change { margin-top: 5px; color: var(--success); font-size: .68rem; font-weight: 800; }
+    .chart-area { margin-top: 18px; padding-top: 26px; border-top: 1px solid var(--line); }
+    .chart-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .chart-head strong { font-size: .85rem; }
+    .chart-head span { color: var(--faint); font-size: .68rem; }
+    .chart { width: 100%; height: 210px; margin-top: 18px; overflow: visible; }
+    .chart-grid line { stroke: var(--line); stroke-width: 1; }
+    .chart-line { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 2s var(--ease) forwards .4s; }
+    .chart-fill { fill: url(#chartFill); opacity: .26; }
+    .run-list { margin-top: 22px; display: grid; gap: 0; }
+    .run { display: grid; grid-template-columns: 1fr auto auto; gap: 18px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); font-size: .72rem; }
+    .run strong { font-size: .75rem; }
+    .run span { color: var(--muted); }
+    .status { display: inline-flex; align-items: center; gap: 6px; color: var(--success) !important; font-weight: 800; }
+    .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    .workflow { padding: 120px 0; background: var(--ink); color: var(--bg); }
+    .workflow .eyebrow { color: var(--mint); }
+    .workflow-head { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; }
+    .workflow-head .section-copy { color: color-mix(in oklch, var(--bg) 65%, transparent); }
+    .steps { margin-top: 72px; display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 20px; align-items: stretch; }
+    .step { min-height: 340px; padding: 28px; border: 1px solid oklch(100% 0 0 / .13); border-radius: 26px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 250ms var(--ease), background-color 250ms var(--ease); }
+    .step:nth-child(2) { transform: translateY(-24px); background: var(--primary); color: oklch(98% .01 35); border-color: transparent; }
+    .step:hover { transform: translateY(-8px); }
+    .step:nth-child(2):hover { transform: translateY(-32px); }
+    .step-num { font-family: "Newsreader", serif; font-size: 3rem; opacity: .38; }
+    .step h3 { font-size: 1.7rem; max-width: 10ch; }
+    .step p { margin-top: 14px; max-width: 31ch; color: inherit; opacity: .68; font-size: .88rem; }
+    .step-icon { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; opacity: .7; }
+    .step-icon svg { width: 20px; height: 20px; }
+
+    .pricing { padding: 144px 0; }
+    .pricing-head { text-align: center; display: grid; justify-items: center; gap: 20px; }
+    .billing-toggle { margin-top: 8px; display: inline-flex; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+    .billing-toggle button { min-height: 38px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-weight: 800; font-size: .75rem; cursor: pointer; }
+    .billing-toggle button.active { background: var(--ink); color: var(--bg); }
+    .billing-toggle small { margin-left: 4px; color: var(--primary); }
+    .prices { margin-top: 64px; display: grid; grid-template-columns: .92fr 1.16fr .92fr; align-items: center; gap: 18px; }
+    .price { padding: 32px; border-top: 1px solid var(--line); }
+    .price.featured { padding: 40px 36px; border: 1px solid var(--primary); border-radius: 28px; background: var(--surface); box-shadow: var(--shadow-lg); }
+    .price-kicker { color: var(--muted); font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+    .price-name { margin-top: 12px; font-size: 1.6rem; }
+    .price-copy { margin-top: 12px; min-height: 48px; color: var(--muted); font-size: .85rem; }
+    .price-number { margin-top: 28px; display: flex; align-items: baseline; gap: 5px; }
+    .price-number strong { font-size: 3.4rem; line-height: 1; letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
+    .price-number span { color: var(--faint); font-size: .8rem; }
+    .price .btn { width: 100%; margin-top: 28px; }
+    .feature-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 13px; color: var(--muted); font-size: .82rem; }
+    .feature-list li { display: flex; gap: 10px; align-items: center; }
+    .feature-list svg { width: 16px; height: 16px; color: var(--success); flex: 0 0 auto; }
+
+    .stories { padding: 120px 0; background: var(--bg-deep); }
+    .stories-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+    .stories-head .section-copy { max-width: 34ch; }
+    .story-grid { margin-top: 64px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; }
+    .story-main { min-height: 480px; padding: 44px; border-radius: 30px; background: var(--primary); color: oklch(98% .01 35); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+    .story-main::after { content: "“"; position: absolute; right: 24px; top: -50px; font-family: "Newsreader", serif; font-size: 18rem; opacity: .1; }
+    .quote { position: relative; z-index: 1; max-width: 20ch; font-family: "Newsreader", Georgia, serif; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.08; letter-spacing: -.04em; }
+    .person { display: flex; align-items: center; gap: 13px; position: relative; z-index: 1; }
+    .person-img { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: oklch(98% .01 35 / .18); font-weight: 800; }
+    .person strong, .person span { display: block; }
+    .person strong { font-size: .85rem; }
+    .person span { margin-top: 2px; font-size: .72rem; opacity: .72; }
+    .story-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 20px; }
+    .story-small { padding: 30px; border: 1px solid var(--line); border-radius: 26px; background: var(--surface); display: flex; flex-direction: column; justify-content: space-between; }
+    .story-small blockquote { margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.45; letter-spacing: -.02em; }
+    .story-small .person { margin-top: 24px; }
+    .story-small .person-img { background: var(--primary-soft); color: var(--primary-dark); }
+
+    .faq { padding: 144px 0; }
+    .faq-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 88px; align-items: start; }
+    .faq-side { position: sticky; top: 120px; }
+    .faq-side .section-title { margin-top: 16px; }
+    .faq-side .section-copy { margin-top: 24px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { list-style: none; min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; cursor: pointer; font-weight: 800; letter-spacing: -.02em; }
+    summary::-webkit-details-marker { display: none; }
+    .faq-plus { width: 30px; height: 30px; position: relative; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 50%; }
+    .faq-plus::before, .faq-plus::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 10px; height: 1px; background: var(--ink); transform: translate(-50%, -50%); transition: transform 250ms var(--ease); }
+    .faq-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+    details[open] .faq-plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+    .faq-answer { padding: 0 56px 28px 0; color: var(--muted); max-width: 68ch; }
+
+    .cta { padding: 0 0 48px; }
+    .cta-inner { min-height: 470px; padding: 72px; border-radius: 36px; background: var(--ink); color: var(--bg); display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center; overflow: hidden; position: relative; }
+    .cta-inner::before { content: ""; position: absolute; width: 500px; height: 500px; right: -140px; top: -200px; border: 1px solid oklch(100% 0 0 / .14); border-radius: 50%; box-shadow: 0 0 0 70px oklch(100% 0 0 / .035), 0 0 0 140px oklch(100% 0 0 / .025); }
+    .cta h2 { position: relative; z-index: 1; font-size: clamp(2.8rem, 6vw, 5.5rem); max-width: 9ch; }
+    .cta-copy { position: relative; z-index: 1; }
+    .cta-copy p { max-width: 42ch; color: color-mix(in oklch, var(--bg) 68%, transparent); }
+    .cta-copy .btn { margin-top: 28px; background: var(--primary); color: oklch(98% .01 35); }
+
+    footer { padding: 36px 0 48px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; color: var(--muted); font-size: .78rem; }
+    .footer-links { display: flex; gap: 24px; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fade { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    @keyframes float { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
+    @keyframes pulsebar { from { transform: scaleY(.75); opacity: .72; } to { transform: scaleY(1); opacity: 1; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .menu-btn { display: grid; }
+      .nav-actions > .btn { display: none; }
+      .mobile-open .nav-links { display: grid; position: absolute; top: 76px; left: 20px; right: 20px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-lg); }
+      .hero { min-height: auto; padding-bottom: 160px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { max-width: 10ch; }
+      .orbit-wrap { min-height: 540px; }
+      .product-head, .stories-head { align-items: start; flex-direction: column; }
+      .dashboard { grid-template-columns: 74px 1fr; }
+      .dash-side { padding-inline: 13px; }
+      .dash-brand span, .dash-nav span, .dash-usage { display: none; }
+      .dash-nav button { justify-content: center; }
+      .workflow-head { grid-template-columns: 1fr; gap: 28px; }
+      .steps { grid-template-columns: 1fr; }
+      .step, .step:nth-child(2) { min-height: 260px; transform: none; }
+      .step:nth-child(2):hover, .step:hover { transform: translateY(-6px); }
+      .prices { grid-template-columns: 1fr; max-width: 620px; margin-inline: auto; }
+      .price { border: 1px solid var(--line); border-radius: 26px; }
+      .story-grid { grid-template-columns: 1fr; }
+      .faq-layout { grid-template-columns: 1fr; gap: 48px; }
+      .faq-side { position: static; }
+      .cta-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 24px, 1180px); }
+      .nav { min-height: 68px; }
+      .mobile-open .nav-links { top: 68px; left: 12px; right: 12px; }
+      .hero { padding-top: 130px; padding-bottom: 120px; }
+      .hero h1 { font-size: clamp(3.2rem, 17vw, 5.2rem); }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .orbit-wrap { min-height: 440px; }
+      .orbit { width: 390px; height: 390px; }
+      .hero-panel { padding: 14px; }
+      .panel-float { display: none; }
+      .logo-strip { margin-top: -70px; }
+      .logo-inner { align-items: flex-start; flex-direction: column; gap: 20px; }
+      .logos { justify-content: flex-start; }
+      .product, .pricing, .faq { padding-block: 96px; }
+      .workflow, .stories { padding-block: 88px; }
+      .dashboard { display: block; min-height: auto; border-radius: 22px; }
+      .dash-side { display: none; }
+      .dash-main { padding: 22px 16px; }
+      .metric-row { grid-template-columns: 1fr 1fr; }
+      .metric:first-child { grid-column: 1 / -1; }
+      .metric { padding: 16px 0; }
+      .metric:nth-child(3) { padding-left: 16px; }
+      .run { grid-template-columns: 1fr auto; }
+      .run > span:nth-child(2) { display: none; }
+      .prices { margin-top: 44px; }
+      .story-main { min-height: 420px; padding: 30px; }
+      .story-main .quote { font-size: 2.3rem; }
+      .cta-inner { min-height: 520px; padding: 44px 26px; border-radius: 28px; gap: 36px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-links { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="shell nav" id="nav">
+      <a class="brand" href="#top" aria-label="Noor Cloud home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5.6 6.4l12.8 11.2M3 12h18M5.6 17.6 18.4 6.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        Noor Cloud
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#product">Product</a><a href="#workflow">How it works</a><a href="#pricing">Pricing</a><a href="#stories">Customers</a><a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Switch to dark mode">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="btn btn-primary" href="#pricing">Start free</a>
+        <button class="menu-btn" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge"><strong>NEW</strong> One workspace for every AI workflow</div>
+          <h1>Make AI feel <em>effortless.</em></h1>
+          <p class="hero-lead">Build, ship, and improve AI workflows without stitching together a dozen tools. Noor Cloud keeps models, data, and people in one beautifully calm place.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pricing">Build your first workflow</a>
+            <a class="btn btn-secondary" href="#product">See the workspace</a>
+          </div>
+          <p class="hero-note">Free for 14 days. No credit card. Set up in under 3 minutes.</p>
+        </div>
+        <div class="orbit-wrap" aria-label="Animated AI workflow preview">
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="hero-panel">
+            <div class="panel-top"><div class="panel-title"><span class="live-dot"></span>Campaign generator</div><div class="panel-meta">RUN 08:42</div></div>
+            <div class="prompt-box">
+              <div class="prompt-label">Workflow prompt</div>
+              <div class="prompt-text">Create a launch campaign for our new collaboration suite.</div>
+              <div class="prompt-tags"><span class="tag">Brand voice</span><span class="tag">Product data</span><span class="tag">4 channels</span></div>
+            </div>
+            <div class="generation">
+              <div class="gen-head"><span>Generation quality</span><span>98.4%</span></div>
+              <div class="bars" aria-hidden="true">
+                <span class="bar" style="height:44%;--i:0"></span><span class="bar" style="height:68%;--i:1"></span><span class="bar" style="height:52%;--i:2"></span><span class="bar" style="height:85%;--i:3"></span><span class="bar" style="height:73%;--i:4"></span><span class="bar" style="height:96%;--i:5"></span><span class="bar" style="height:82%;--i:6"></span><span class="bar" style="height:100%;--i:7"></span>
+              </div>
+            </div>
+          </div>
+          <div class="panel-float float-a">12 outputs ready</div>
+          <div class="panel-float float-b">2.4× faster this week</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="logo-strip">
+      <div class="shell logo-inner">
+        <span class="logo-caption">Trusted by teams at</span>
+        <div class="logos"><span>Northstar</span><span>Offgrid</span><span>Fieldnote</span><span>Arcade</span><span>Kinship</span></div>
+      </div>
+    </div>
+
+    <section class="product" id="product">
+      <div class="shell">
+        <div class="product-head">
+          <div><div class="eyebrow">The workspace</div><h2 class="section-title">Complex under the hood. Calm everywhere else.</h2></div>
+          <p class="section-copy">Connect your models, reusable knowledge, and approval steps. Noor handles the technical mess while your team focuses on better output.</p>
+        </div>
+        <div class="dashboard" aria-label="Noor Cloud dashboard mockup">
+          <aside class="dash-side">
+            <div class="dash-brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M6 7l12 10M4 12h16M6 17 18 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Noor</span></div>
+            <div class="dash-nav">
+              <button class="active"><svg viewBox="0 0 24 24" fill="none"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z" stroke="currentColor" stroke-width="1.8"/></svg><span>Overview</span></button>
+              <button><svg viewBox="0 0 24 24" fill="none"><path d="M7 7h10v10H7zM3 12h4M17 12h4M12 3v4M12 17v4" stroke="currentColor" stroke-width="1.8"/></svg><span>Workflows</span></button>
+              <button><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18M4 7l8 4 8-4" stroke="currentColor" stroke-width="1.8"/></svg><span>Knowledge</span></button>
+              <button><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3 20c.4-4 2.4-6 6-6s5.6 2 6 6M16 5.5c2.4.2 3.5 1.5 3.5 3.5S18.4 12.3 16 12.5M17 15c2.4.6 3.7 2.3 4 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Team</span></button>
+            </div>
+            <div class="dash-usage"><div class="usage-head"><span>Monthly usage</span><span>64%</span></div><div class="usage-track"><span></span></div></div>
+          </aside>
+          <div class="dash-main">
+            <div class="dash-header"><div><h3>Good morning, Maya</h3><p>Your workflows saved 48 hours this week.</p></div><div class="avatar-stack"><div class="avatar">MK</div><div class="avatar">AO</div><div class="avatar">JL</div></div></div>
+            <div class="metric-row">
+              <div class="metric"><div class="metric-label">Successful runs</div><div class="metric-value">12,842</div><div class="metric-change">↑ 18.2% this month</div></div>
+              <div class="metric"><div class="metric-label">Avg. response</div><div class="metric-value">1.2s</div><div class="metric-change">↓ 0.4s faster</div></div>
+              <div class="metric"><div class="metric-label">Quality score</div><div class="metric-value">96.8</div><div class="metric-change">↑ 3.1 points</div></div>
+            </div>
+            <div class="chart-area">
+              <div class="chart-head"><strong>Workflow performance</strong><span>May 1 to May 31</span></div>
+              <svg class="chart" viewBox="0 0 700 210" preserveAspectRatio="none" role="img" aria-label="Workflow runs increasing through May">
+                <defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--primary)"/><stop offset="1" stop-color="var(--surface)"/></linearGradient></defs>
+                <g class="chart-grid"><line x1="0" y1="30" x2="700" y2="30"/><line x1="0" y1="90" x2="700" y2="90"/><line x1="0" y1="150" x2="700" y2="150"/><line x1="0" y1="205" x2="700" y2="205"/></g>
+                <path class="chart-fill" d="M0 178 C60 170,90 146,140 152 S220 128,270 137 S350 84,410 108 S510 55,565 70 S630 34,700 40 L700 210 L0 210Z"/>
+                <path class="chart-line" d="M0 178 C60 170,90 146,140 152 S220 128,270 137 S350 84,410 108 S510 55,565 70 S630 34,700 40"/>
+              </svg>
+            </div>
+            <div class="run-list">
+              <div class="run"><strong>Support triage</strong><span>2,184 runs</span><span class="status">Healthy</span></div>
+              <div class="run"><strong>Product copy studio</strong><span>1,520 runs</span><span class="status">Healthy</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow" id="workflow">
+      <div class="shell">
+        <div class="workflow-head"><div><div class="eyebrow">How it works</div><h2 class="section-title">From idea to useful in one afternoon.</h2></div><p class="section-copy">Noor is opinionated where it should be and flexible where it matters. Start with a proven workflow, then shape it around your team.</p></div>
+        <div class="steps">
+          <article class="step"><div><div class="step-num">01</div><h3>Connect your context</h3><p>Bring in product docs, support history, and brand knowledge. Permissions stay intact.</p></div><div class="step-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M8 12h8M12 8v8M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.8"/></svg></div></article>
+          <article class="step"><div><div class="step-num">02</div><h3>Shape the workflow</h3><p>Choose a model, add guardrails, route approvals, and test with real scenarios before launch.</p></div><div class="step-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7h14M8 12h8M10 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div></article>
+          <article class="step"><div><div class="step-num">03</div><h3>Learn from every run</h3><p>Track quality, cost, and speed. Noor flags weak spots before customers ever see them.</p></div><div class="step-icon"><svg viewBox="0 0 24 24" fill="none"><path d="m4 17 5-5 4 3 7-8M15 7h5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="shell">
+        <div class="pricing-head"><div class="eyebrow">Simple pricing</div><h2 class="section-title">Start small. Scale without surprises.</h2><p class="section-copy">Every plan includes unlimited collaborators and access to leading AI models.</p><div class="billing-toggle" role="group" aria-label="Billing period"><button class="active" data-billing="monthly">Monthly</button><button data-billing="annual">Annual <small>save 20%</small></button></div></div>
+        <div class="prices">
+          <article class="price"><div class="price-kicker">For trying ideas</div><h3 class="price-name">Starter</h3><p class="price-copy">A generous sandbox for your first production workflow.</p><div class="price-number"><strong data-monthly="0" data-annual="0">$0</strong><span>/month</span></div><a class="btn btn-secondary" href="#top">Start free</a><ul class="feature-list"><li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>3 active workflows</li><li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>5,000 runs each month</li><li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Community support</li></ul></article>
+          <article class="price featured"><div class="price-kicker">Most popular</div><h3 class="price-name">Scale</h3><p class="price-copy">For teams turning AI into a dependable part of daily work.</p><div class="price-number"><strong data-monthly="49" data-annual="39">$49</strong><span>/month</span></div><a class="btn btn-primary" href="#top">Start 14-day trial</a><ul class="feature-list"><li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited workflows</li><li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>100,000 runs each month</li><li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Advanced analytics and testing</li><li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority support</li></ul></article>
+          <article class="price"><div class="price-kicker">For larger teams</div><h3 class="price-name">Enterprise</h3><p class="price-copy">Security, governance, and volume built around your organization.</p><div class="price-number"><strong>Custom</strong></div><a class="btn btn-secondary" href="mailto:hello@noorcloud.ai">Talk to sales</a><ul class="feature-list"><li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Custom usage limits</li><li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>SSO and role controls</li><li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated success manager</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stories" id="stories">
+      <div class="shell">
+        <div class="stories-head"><div><div class="eyebrow">Customer stories</div><h2 class="section-title">Built for teams who care about the output.</h2></div><p class="section-copy">Real gains, minus the usual transformation theater.</p></div>
+        <div class="story-grid">
+          <article class="story-main"><blockquote class="quote">“Noor gave our support team back an entire day every week.”</blockquote><div class="person"><div class="person-img">AK</div><div><strong>Amara Khan</strong><span>VP Customer Experience, Northstar</span></div></div></article>
+          <div class="story-stack">
+            <article class="story-small"><blockquote>“We shipped our first reliable AI workflow in four days, not four months.”</blockquote><div class="person"><div class="person-img">RM</div><div><strong>Ravi Mehta</strong><span>Head of Product, Fieldnote</span></div></div></article>
+            <article class="story-small"><blockquote>“The quality dashboard caught issues our old stack completely missed.”</blockquote><div class="person"><div class="person-img">SL</div><div><strong>Sofia Li</strong><span>Operations Director, Kinship</span></div></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="shell faq-layout">
+        <div class="faq-side"><div class="eyebrow">Good questions</div><h2 class="section-title">Answers, without the fine print.</h2><p class="section-copy">Still curious? Talk to a real person at <a href="mailto:hello@noorcloud.ai"><strong>hello@noorcloud.ai</strong></a>.</p></div>
+        <div class="faq-list">
+          <details open><summary>Do I need an engineering team?<span class="faq-plus"></span></summary><p class="faq-answer">No. Most teams launch their first workflow without code. Developers can still use APIs and custom logic when a workflow needs deeper control.</p></details>
+          <details><summary>Which AI models can I use?<span class="faq-plus"></span></summary><p class="faq-answer">Noor supports leading language and image models, plus private and open-source deployments. You can switch models without rebuilding the workflow.</p></details>
+          <details><summary>Is our data used to train models?<span class="faq-plus"></span></summary><p class="faq-answer">Never. Your data stays isolated, encrypted in transit and at rest, and is not used to train Noor or third-party models.</p></details>
+          <details><summary>Can we approve AI output before it ships?<span class="faq-plus"></span></summary><p class="faq-answer">Yes. Add review steps, route work to specific teammates, and set automatic quality thresholds for low-risk output.</p></details>
+          <details><summary>What happens if we outgrow a plan?<span class="faq-plus"></span></summary><p class="faq-answer">Upgrade at any time with no migration. Usage alerts arrive well before limits, so there are no surprise pauses or bills.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="shell cta-inner"><h2>Less setup. More momentum.</h2><div class="cta-copy"><p>Bring one stubborn workflow. Noor Cloud will help you turn it into something fast, measurable, and dependable.</p><a class="btn" href="#pricing">Start building for free</a></div></div>
+    </section>
+  </main>
+
+  <footer><div class="shell footer-inner"><a class="brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5.6 6.4l12.8 11.2M3 12h18M5.6 17.6 18.4 6.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Noor Cloud</a><span>© 2026 Noor Cloud. Built for better work.</span><div class="footer-links"><a href="#">Privacy</a><a href="#">Security</a><a href="#">Terms</a></div></div></footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeKey = 'noor-theme';
+    const savedTheme = localStorage.getItem(themeKey);
+    if (savedTheme) root.dataset.theme = savedTheme;
+    const syncThemeLabel = () => {
+      const dark = root.dataset.theme === 'dark';
+      themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeToggle.innerHTML = dark
+        ? '<svg viewBox="0 0 24 24" fill="none"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    };
+    syncThemeLabel();
+    themeToggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(themeKey, root.dataset.theme);
+      syncThemeLabel();
+    });
+
+    const header = document.getElementById('header');
+    addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 18), { passive: true });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('nav');
+    menuToggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('mobile-open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('mobile-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    document.querySelectorAll('[data-billing]').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-billing]').forEach(b => b.classList.toggle('active', b === button));
+        const period = button.dataset.billing;
+        document.querySelectorAll('[data-monthly]').forEach(price => {
+          price.textContent = '$' + price.dataset[period];
+        });
+      });
+    });
+
+    document.querySelectorAll('.dash-nav button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.dash-nav button').forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
